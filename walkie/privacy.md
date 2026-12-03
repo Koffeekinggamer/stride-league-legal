@@ -6,13 +6,15 @@ app_base: /walkie
 accent: "#B4232C"
 icon: /assets/walkie-icon.svg
 permalink: /walkie/privacy/
+show_terms: true
+terms_path: /walkie/terms/
 ---
 
 # Privacy policy
 
 **Walkie**
 
-**Effective date: [set at publish]**
+**Effective date: December 3, 2026**
 
 Walkie is an iPhone app for voice clips and text with a small circle of people. This policy says what the app collects, why, who handles it, how long it is kept, and how to delete an account.
 
@@ -42,7 +44,7 @@ The backend is Supabase. It hosts sign-in, the database, file storage, and the f
 For your account, Walkie stores:
 
 - The login email from Sign in with Apple or from the email code. Sign in with Apple may give Walkie a private relay address that is unique to this app. That address is the login. Friends do not have it in their contacts.
-- If you let friends find you, a hash of one email address. The server stores the hash, not the address. You can see your own address in settings. Other people cannot.
+- If you let friends find you, a hash of one email address. After you verify that email, the saved record is the hash, not the address. You can see your own address in settings. Other people cannot.
 - Your display name and your account id.
 - A row for each phone: a device id, the public encryption key, and push tokens.
 - Key packages, which other phones use when they add your phone to an encrypted conversation.
@@ -77,7 +79,11 @@ The hash is SHA-256 of the email, after trimming space and lowercasing it. It is
 
 This version uses one discoverable email. Changing it replaces the hash. You can turn discovery off, which deletes the hash. You can still use Walkie, and you can still find other people.
 
-Sign in with Apple does not publish the private relay address for matching. You can add an email your friends have. Walkie sends a code to that inbox and stores the hash only after you enter the code.
+Sign in with Apple does not publish the private relay address for matching. You can add an email your friends have. When you do, the server stores that address and an 8 digit code long enough to email the code. The message is sent from walkie@strideleague.me through Resend, an email delivery provider. The code expires in 10 minutes. A wrong code can be tried 5 times. After that, or after the code expires, you ask for a new one.
+
+The server clears the address and the code when the message is sent or the send fails. If a request is still waiting, it clears them once the row is over an hour old. That cleanup is scheduled every 5 minutes. The row is deleted after 25 hours. Until the row is deleted, it can still hold the hash of the address, which is how the limits below are counted. After you enter the right code, the saved discoverable email is only that hash.
+
+You can request 5 codes an hour from your account. One email address can be requested 3 times an hour and 10 times a day. Across the app, at most 200 of these requests are accepted an hour.
 
 ## Who can message you
 
@@ -109,13 +115,13 @@ At launch, a voice clip is deleted from the server 3 days after sending. The mes
 
 You can ask for the account to be deleted by email. The steps are on the [delete account page]({{ '/walkie/delete-account/' | relative_url }}).
 
-Deleting an account removes the login, the profile, the discoverable email record, the device rows, and the push tokens, and marks your memberships as left. Encrypted messages you sent stay for the people still in the conversation. Deletion does not remove copies already on other phones.
+Deleting an account removes the login, the profile, the discoverable email record, the device rows, and the push tokens. Your membership rows are removed. Message rows you sent stay so the conversation keeps its order, but the server clears the encrypted content and no longer records you as the sender. A voice file you sent is deleted from the server. Deletion does not remove a copy that is already on someone else's phone.
 
 Signing out does not delete the account.
 
 ## Children
 
-Walkie is for a known circle of friends and family. It is not made as a children's app, and it does not have a child account. It does not ask for a date of birth. If you believe a child's information is on an account, email [nckoffeeking@gmail.com](mailto:nckoffeeking@gmail.com).
+Walkie is for a known circle of friends and family. It is not made as a children's app, and it does not have a child account. It does not ask for a date of birth. The [terms of use]({{ '/walkie/terms/' | relative_url }}) say the same thing. If you believe a child's information is on an account, email [nckoffeeking@gmail.com](mailto:nckoffeeking@gmail.com).
 
 ## Your choices
 
@@ -131,6 +137,8 @@ You can email [nckoffeeking@gmail.com](mailto:nckoffeeking@gmail.com) to ask wha
 ## Changes
 
 If this policy changes, the new version will be posted at this same address with a new effective date.
+
+The [terms of use]({{ '/walkie/terms/' | relative_url }}) are a separate document.
 
 ## Contact
 

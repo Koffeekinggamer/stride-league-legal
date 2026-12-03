@@ -6,6 +6,8 @@ app_base: /walkie
 accent: "#B4232C"
 icon: /assets/walkie-icon.svg
 permalink: /walkie/security/
+show_terms: true
+terms_path: /walkie/terms/
 ---
 
 # Security
