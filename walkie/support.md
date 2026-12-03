@@ -6,6 +6,8 @@ app_base: /walkie
 accent: "#B4232C"
 icon: /assets/walkie-icon.svg
 permalink: /walkie/support/
+show_terms: true
+terms_path: /walkie/terms/
 ---
 
 # Support
@@ -56,6 +58,12 @@ Email [nckoffeeking@gmail.com](mailto:nckoffeeking@gmail.com) from an address yo
 
 Signing out is not the same as deleting the account. Sign out is in settings. It clears the session on that phone, clears the push tokens, and leaves the push-to-talk channel. It does not delete the account.
 
-When the account is deleted, the login, the profile, the discoverable email record, the device rows, and the push tokens are removed. Your memberships are marked as left. Encrypted messages you already sent stay for the people still in those conversations, because their phones already have them. Deletion does not remove a copy that is already on someone else's phone.
+When the account is deleted, the login, the profile, the discoverable email record, the device rows, and the push tokens are removed. Your membership rows are removed. Message rows you sent stay so the conversation keeps its order, but the server clears the encrypted content and no longer records you as the sender. A voice file you sent is deleted from the server. Deletion does not remove a copy that is already on someone else's phone.
 
 The [delete account page]({{ '/walkie/delete-account/' | relative_url }}) has these same steps.
+
+## Policies
+
+- [Privacy policy]({{ '/walkie/privacy/' | relative_url }})
+- [Terms of use]({{ '/walkie/terms/' | relative_url }})
+- [Security]({{ '/walkie/security/' | relative_url }})

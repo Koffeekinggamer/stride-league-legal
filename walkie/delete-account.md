@@ -6,6 +6,8 @@ app_base: /walkie
 accent: "#B4232C"
 icon: /assets/walkie-icon.svg
 permalink: /walkie/delete-account/
+show_terms: true
+terms_path: /walkie/terms/
 ---
 
 # Delete your Walkie account
@@ -25,8 +27,8 @@ Signing out is not the same as deleting the account. Sign out is in settings. It
 When the account is deleted:
 
 - The login, the profile, the discoverable email record, the device rows, and the push tokens are removed.
-- Your memberships are marked as left.
-- Encrypted messages you already sent stay for the people still in those conversations. Their phones already have those messages.
+- Your membership rows are removed.
+- Message rows you sent stay so the conversation keeps its order, but the server clears the encrypted content and no longer records you as the sender. A voice file you sent is deleted from the server.
 - Deletion does not remove a copy that is already on someone else's phone.
 
 The same rules are in the [privacy policy]({{ '/walkie/privacy/' | relative_url }}).

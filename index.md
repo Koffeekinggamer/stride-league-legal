@@ -28,5 +28,6 @@ This site has the privacy policy, support, account deletion, and security pages 
 <li><a href="{{ '/walkie/support/' | relative_url }}">Support</a></li>
 <li><a href="{{ '/walkie/delete-account/' | relative_url }}">Delete your account</a></li>
 <li><a href="{{ '/walkie/security/' | relative_url }}">Security</a></li>
+<li><a href="{{ '/walkie/terms/' | relative_url }}">Terms of use</a></li>
 </ul>
 </section>
